@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Process Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Go Process Visualizer</h1>
+        <div class="header-info">
+            <span id="pid-display">PID: -</span>
+            <span id="status" class="status disconnected">Disconnected</span>
+            <span id="interval-display">[2s]</span>
+        </div>
+    </header>
+
+    <section id="process-bar" class="process-bar">
+        <div class="stat"><label>PID</label><span id="stat-pid">-</span></div>
+        <div class="stat"><label>Threads</label><span id="stat-threads">-</span></div>
+        <div class="stat"><label>RSS</label><span id="stat-rss">-</span></div>
+        <div class="stat"><label>CPU</label><span id="stat-cpu">-</span></div>
+        <div class="stat"><label>MEM</label><span id="stat-mem">-</span></div>
+        <div class="stat"><label>Goroutines</label><span id="stat-goroutines">-</span></div>
+        <div class="stat stat-active"><label>Active</label><span id="stat-active">-</span></div>
+        <div class="stat stat-waiting"><label>Waiting</label><span id="stat-waiting">-</span></div>
+        <div class="stat"><label>Command</label><span id="stat-command">-</span></div>
+    </section>
+
+    <section class="panels">
+        <div class="panel">
+            <h2>OS Threads</h2>
+            <table id="threads-table">
+                <thead>
+                    <tr>
+                        <th>Index</th>
+                        <th>State</th>
+                        <th>CPU%</th>
+                        <th>Priority</th>
+                        <th>User Time</th>
+                        <th>System Time</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="panel">
+            <h2>Goroutine States</h2>
+            <div id="goroutine-summary" class="goroutine-summary"></div>
+
+            <h2 class="section-sub">Error Log
+                <span class="controls">
+                    <span id="error-count" class="error-count">0 errors</span>
+                    <button id="error-clear" class="btn-small">Clear</button>
+                </span>
+            </h2>
+            <div id="error-log" class="error-log">
+                <table id="errors-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Lv</th>
+                            <th>GID</th>
+                            <th>Function</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel full-width">
+        <h2>Goroutines
+            <span class="controls">
+                <input type="text" id="goroutine-filter" placeholder="Filter by state or function...">
+                <select id="goroutine-sort">
+                    <option value="id">Sort: ID</option>
+                    <option value="state">Sort: State</option>
+                    <option value="wait">Sort: Wait Time</option>
+                </select>
+            </span>
+        </h2>
+        <table id="goroutines-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>State</th>
+                    <th>Wait</th>
+                    <th>Locked</th>
+                    <th>Top Function</th>
+                    <th>Created By</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <div id="stack-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Stack Trace - Goroutine <span id="modal-gid"></span></h3>
+                <button id="modal-close">&times;</button>
+            </div>
+            <pre id="modal-stack"></pre>
+        </div>
+    </div>
+
+    <div id="error-bar" class="error-bar hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
